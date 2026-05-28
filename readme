@@ -1,0 +1,99 @@
+# Project 1: Responsive Frontend Interface | DecodeLabs Internship
+
+Welcome to the DecodeLabs Batch 2026 Internship Project 1 submission repository. This project is a fully responsive, custom-styled frontend interface built strictly with **Semantic HTML5**, **CSS3**, and **Vanilla JavaScript** (no external framework libraries allowed).
+
+---
+
+## 📋 Table of Contents
+1. [Phase 1: Discovery](#phase-1-discovery)
+2. [Phase 2: Wireframe Design](#phase-2-wireframe-design)
+3. [Phase 3: Semantics & Structure](#phase-3-semantics--structure)
+4. [Phase 4: Styling & Design System](#phase-4-styling--design-system)
+5. [Phase 5: Interactivity & Client-side State](#phase-5-interactivity--client-side-state)
+6. [Phase 6: Quality Audit & WCAG Accessibility](#phase-6-quality-audit--wcag-accessibility)
+7. [How to Run the Application](#how-to-run-the-application)
+
+---
+
+## 🔍 Phase 1: Discovery
+**Objective**: Define the problem statement, user personas, and design goals.
+* **Problem Statement**: Interns, developers, and platform stakeholders require a unified, distraction-free portal to access project deliverables, update local metrics, and toggle interface modes on diverse device types (phones, tablets, desktops).
+* **Target Audience**: Batch 2026 interns seeking project templates, and evaluators checking code quality.
+* **Core Requirements**:
+  * Seamless responsive scaling across devices.
+  * Standard design parameters (Mocha Mousse `#A5856F`, Ethereal Blue `#A0D4E0`, Moonlit Grey `#F2F0EA`).
+  * Absolute accessibility compliance (WCAG 2.1 AA level contrast, keyboard support, screen-reader landmarks).
+
+---
+
+## ✏️ Phase 2: Wireframe Design
+**Objective**: Grayscale mobile-first scaffolding of component layouts.
+* **Macro Scaffolding**: 
+  * Mobile view stacks the nav options behind a hamburger toggle, presents the hero content vertically, arranges main contents in a single column, and renders the side panel below main items.
+  * Desktop view arranges the navbar items horizontally, utilizes a CSS Grid dividing main content area into `3fr` (main column) and `1fr` (side panel column), and aligns the cards into a 3-column sub-grid.
+* **Micro Scaffolding**: 
+  * Nav: Height is fixed at exactly `60px` for alignment.
+  * Hero: Minimum height is set to `360px` containing text columns and organic SVG/CSS absolute graphics.
+  * Card elements align buttons to the bottom of the bounding card via flex column-grow properties.
+
+---
+
+## 🏛️ Phase 3: Semantics & Structure
+The `index.html` leverages semantic, non-div landmarks for robust document structuring:
+* `<header>` & `<nav>`: Group main brand elements, hamburger button, and theme toggling switches.
+* `<main>`: Anchors primary contents (Interactive demo modules, and technical design cards).
+* `<article>`: Encapsulates individual self-contained blog/news cards.
+* `<aside>`: Side panel housing system state monitors, active status badges, and newsletter subscription form.
+* `<footer>`: Encloses the bottom directories and legal copyright tags.
+* **Aria Attributes**: Utilizes `aria-expanded`, `aria-controls`, `aria-live`, and `aria-label` controls for assistive technologies.
+
+---
+
+## 🎨 Phase 4: Styling & Design System
+We structured a clean, modern design token registry at the top of `styles.css`:
+* **Colors**:
+  * Accent/Mocha Mousse: `#A5856F`
+  * Secondary/Ethereal Blue: `#A0D4E0`
+  * Neutral background/Moonlit Grey: `#F2F0EA`
+  * High-Contrast Dark Text: `#2C221E` (providing an optimal contrast ratio exceeding 5:1 for reading).
+* **Typography**:
+  * Header/Title Font: `Inter`
+  * Body Text Font: `Open Sans`
+  * Weight Range: Strictly limited to 3 weights (400, 500, 700).
+  * Fluid Size Control: Employs `clamp()` calculations (e.g. `font-size: clamp(2rem, 1.8rem + 1.5vw, 3.25rem);` for fluid headers).
+* **Grid and Flexbox**:
+  * Macro layout wrapper utilizes `grid-template-columns` with media query overrides at standard breakpoints (`768px`, `1024px`).
+  * Micro components (buttons, nav lists, headers, cards) utilize Flexbox to balance centering and proportional growth.
+
+---
+
+## ⚡ Phase 5: Interactivity & Client-side State
+The client logic (`app.js`) implements modern state handlers using lightweight Vanilla Javascript:
+1. **Hamburger Nav Drawer**: Controls sliding and overlay display behaviors for mobile screens.
+2. **Persistent Theme State**: Switches the document attribute `data-theme="dark"` and stores preferences inside `localStorage`.
+3. **Local Counter State**: Allows the user to increment, decrement, and reset numeric values, persisting values in `localStorage`.
+4. **Toast Notification System**: Injects dynamic toast alerts into an `aria-live="assertive"` region for immediate non-intrusive notices.
+5. **Newsletter Validation**: Triggers mock submissions with visually descriptive status alerts.
+
+---
+
+## 📈 Phase 6: Quality Audit & WCAG Accessibility
+* **Contrast Compliance**: Contrast ratio between body text `#2C221E` and backgrounds (`#FAFAFA` and `#F2F0EA`) exceeds WCAG AAA standard requirements (>7:1).
+* **Visual Hierarchy**: Typography weights and sizes guide user scanning.
+* **Performance (LCP/CLS)**: 
+  * Zero layout shifts (CLS) since spacing is handled via static grid rows and flex wrappers.
+  * Speed Index is maximized by using purely system-scalable vectors instead of heavy local image payloads.
+* **Keyboard Navigable**: Focus indicators (`:focus-visible`) styled using a distinct outline glow of `3px solid var(--clr-blue)` ensuring keyboard users never lose track of focus location.
+
+---
+
+## 🚀 How to Run the Application
+1. **Direct File System**: Double-click or open `index.html` inside any modern browser (Chrome, Edge, Firefox, Safari).
+2. **Local HTTP Server**:
+   * Run the python server inside the project root:
+     ```bash
+     python -m http.server 8000
+     ```
+   * Open your browser and navigate to `http://localhost:8000`.
+3. **Dark Mode Toggle**: Click the "Dark Mode" button in the navigation header to witness the mocha-themed dark theme transition.
+4. **Try the Counter / Toast**: Type a message in the state section and hit "Show Toast". Use the count modifiers to view counter persistence.
