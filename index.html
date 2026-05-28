@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DecodeLabs - Premium Web Design Showcase. Explore fluid typography, CSS Grid macro layouts, and accessible frontend interfaces built with vanilla JS.">
+  <title>DecodeLabs | Premium Responsive Interface</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar (60px height requirement) -->
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main Navigation">
+      <a href="#" class="brand-logo" id="brand-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-text">DecodeLabs</span>
+      </a>
+      
+      <!-- Mobile Nav Toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#features" class="nav-link active">Features</a></li>
+        <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="#resources" class="nav-link">Resources</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle visual theme">Dark Mode</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section (360px height requirement) -->
+  <section class="hero-section" aria-label="Introduction">
+    <div class="hero-content">
+      <span class="hero-badge">Batch 2026 Showcase</span>
+      <h1 class="hero-title">Fluid Layouts, Grounded Aesthetics</h1>
+      <p class="hero-subtitle">Experience a modern responsive interface crafted with CSS Grid, Flexbox, and WCAG accessibility standards.</p>
+      <div class="hero-actions">
+        <a href="#features" class="btn btn-primary">Explore Platform</a>
+        <a href="#about" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="visual-blob blob-1"></div>
+      <div class="visual-blob blob-2"></div>
+      <div class="visual-grid"></div>
+    </div>
+  </section>
+
+  <!-- Main Workspace Layout (CSS Grid) -->
+  <div class="main-layout-wrapper">
+    <!-- Main Content Grid -->
+    <main class="main-content" id="main-content">
+      
+      <!-- Live State Card: Counter & Form Control -->
+      <section class="content-section" id="interactive-demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading" class="section-title">Interactive State Management</h2>
+        <p class="section-desc">Test real-time client-side states: dynamic theme switching, local storage persistence, and accessible notifications.</p>
+        
+        <div class="interactive-grid">
+          <!-- Counter Module -->
+          <div class="state-card counter-card">
+            <h3 class="card-title">Interactive Counter</h3>
+            <p class="card-desc">Reacting dynamically via event listeners.</p>
+            <div class="counter-display" id="counter-value">0</div>
+            <div class="counter-actions">
+              <button class="btn btn-sm btn-outline" id="counter-dec" aria-label="Decrease counter">-</button>
+              <button class="btn btn-sm btn-outline" id="counter-inc" aria-label="Increase counter">+</button>
+              <button class="btn btn-sm btn-text" id="counter-reset" aria-label="Reset counter">Reset</button>
+            </div>
+          </div>
+
+          <!-- Notification Test Module -->
+          <div class="state-card notification-card">
+            <h3 class="card-title">Toast Banner System</h3>
+            <p class="card-desc">Trigger accessible toast alerts dynamically.</p>
+            <div class="notification-inputs">
+              <input type="text" id="toast-message" placeholder="Enter message..." class="form-input" aria-label="Toast message text">
+              <button class="btn btn-sm btn-primary" id="trigger-toast">Show Toast</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Grid (Cards Section) -->
+      <section class="content-section" id="features" aria-labelledby="features-heading">
+        <h2 id="features-heading" class="section-title">Design Guidelines & Architecture</h2>
+        <div class="cards-grid">
+          
+          <article class="card">
+            <div class="card-image-placeholder placeholder-mocha">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-icon" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Structure</span>
+              <h3 class="card-title">CSS Grid Layout</h3>
+              <p class="card-text">Macro-layouts utilize CSS Grid, creating a solid responsive scaffolding that easily accommodates desktop, tablet, and mobile views without breaking alignment.</p>
+              <a href="#" class="card-link" aria-label="Read more about CSS Grid Layout">Read article <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image-placeholder placeholder-blue">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-icon" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Aesthetics</span>
+              <h3 class="card-title">Mocha & Ethereal Style</h3>
+              <p class="card-text">Integrating Mocha Mousse (#A5856F), Ethereal Blue (#A0D4E0), and Moonlit Grey (#F2F0EA) into a sophisticated visual interface offering rich contrast ratios.</p>
+              <a href="#" class="card-link" aria-label="Read more about Mocha and Ethereal Style">Read article <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-image-placeholder placeholder-grey">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8a2 2 0 0 0-2 2v4a2 2 0 0 0 4 0v-4a2 2 0 0 0-2-2z"></path></svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Standard</span>
+              <h3 class="card-title">Accessible Typography</h3>
+              <p class="card-text">Achieved using CSS clamp() for fluid size scaling between mobile and desktop devices. Ensures optimal line height and fully resizable content for accessibility.</p>
+              <a href="#" class="card-link" aria-label="Read more about Accessible Typography">Read article <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Side Panel (Required Layout Component) -->
+    <aside class="side-panel" aria-label="Sidebar Content">
+      <div class="panel-section">
+        <h3 class="panel-title">System Status</h3>
+        <ul class="status-list">
+          <li class="status-item">
+            <span class="status-label">Environment</span>
+            <span class="badge badge-success">Production</span>
+          </li>
+          <li class="status-item">
+            <span class="status-label">Theme Mode</span>
+            <span class="badge" id="status-theme-badge">Light</span>
+          </li>
+          <li class="status-item">
+            <span class="status-label">WCAG AAA Compliance</span>
+            <span class="badge badge-info">Verified</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel-section newsletter-section">
+        <h3 class="panel-title">DecodeLabs Newsletter</h3>
+        <p class="panel-desc">Subscribe to stay updated with Batch 2026 project deliverables.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <div class="form-group">
+            <label for="email" class="sr-only">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="name@domain.com" required aria-required="true">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Subscribe</button>
+        </form>
+        <div id="newsletter-status" class="form-status" aria-live="polite"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer Container (20px Margin Requirement) -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <span class="logo-text">DecodeLabs</span>
+        <p class="footer-desc">Crafting premium, responsive visual interfaces with modern web standards. Batch 2026 Project 1.</p>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-title">Platform</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-title">Developer</h4>
+        <ul>
+          <li><a href="https://github.com/decodelabs" target="_blank" rel="noopener">GitHub Profile</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DecodeLabs. All rights reserved. Created for Internship Week 1 Task.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
